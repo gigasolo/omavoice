@@ -218,6 +218,8 @@ if [[ $use_aec -eq 1 ]]; then
             }
             capture.props = {
                 node.name = "omavoice.aec.capture"
+                # WebRTC works in 480-sample blocks; at any larger quantum its output has gaps.
+                node.force-quantum = 480
                 node.passive = true
                 node.dont-fallback = true
                 node.linger = true

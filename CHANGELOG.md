@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix gaps in Meeting mode when PipeWire runs at a quantum above 480, for example with `clock.min-quantum = 512`.
+
 ## [0.3.2] — 2026-09-21
 
 Stereo USB remix and a stable Auto pick.
