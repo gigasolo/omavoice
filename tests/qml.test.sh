@@ -18,6 +18,7 @@ grep -q 'afterHoldKey' "$root/Panel.qml" || fail "panel must re-arm After hold w
 grep -q 'id: meterHoldWatch' "$root/Service.qml" || fail "hold must retry if it never started"
 grep -q 'startDebounce' "$root/Service.qml" || fail "preset switches must debounce the host restart"
 grep -q 'shouldDeferSourcePick' "$root/Service.qml" || fail "source pick must ignore unbound-name flicker"
+grep -q '"omarchy-audio-input-set-default"' "$root/Service.qml" && fail "changing the default mic must not move apps that record from another source"
 grep -q 'pickFallbackName' "$root/Service.qml" || fail "Auto must use a remembered capture when default is omavoice"
 grep -q 'previousAudioSource' "$root/Service.qml" || fail "Service must persist the real capture before promote"
 grep -q 'previousDefaultName' "$root/Service.qml" && fail "do not restore omavoice as the previous default"
