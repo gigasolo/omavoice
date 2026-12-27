@@ -7,6 +7,11 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Fixed
+
+- Changing the default mic no longer moves apps that record from another
+  source, such as a Discord screen share. Apps on the default mic still follow.
+
 ## [0.3.2] — 2026-09-21
 
 Stereo USB remix and a stable Auto pick.

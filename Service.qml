@@ -380,11 +380,8 @@ Item {
     if (!node || node.id === undefined) return
     if (defaultSourceName && Model.isCaptureSourceName(defaultSourceName) && defaultSourceName !== previousAudioSource)
       persist({ previousAudioSource: defaultSourceName })
-    Quickshell.execDetached([
-      "omarchy-audio-input-set-default",
-      String(node.id),
-      Model.NODE_NAME
-    ])
+    // omarchy-audio-input-set-default also moves every app that is recording, even one that chose another source.
+    Quickshell.execDetached(["pactl", "set-default-source", Model.NODE_NAME])
   }
 
   function restoreDefault() {
@@ -394,11 +391,7 @@ Item {
     for (var i = 0; i < nodes.length; i++) {
       var node = nodes[i]
       if (node && String(node.name || "") === want && node.id !== undefined) {
-        Quickshell.execDetached([
-          "omarchy-audio-input-set-default",
-          String(node.id),
-          want
-        ])
+        Quickshell.execDetached(["pactl", "set-default-source", want])
         break
       }
     }
