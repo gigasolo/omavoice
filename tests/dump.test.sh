@@ -67,6 +67,8 @@ echo "$podcast" | grep -A16 'node.name = "omavoice.capture"' | grep -q 'node.don
   && fail "podcast capture dont-fallback destroys omavoice when the mic is not visible yet"
 echo "$clean" | grep -A16 'node.name = "omavoice.capture"' | grep -q 'node.dont-fallback' \
   && fail "clean capture dont-fallback destroys omavoice when the mic is not visible yet"
+echo "$meeting" | grep -A12 'node.name = "omavoice.aec.capture"' | grep -q 'node.force-quantum = 480' \
+  || fail "AEC capture must force the 480-sample quantum WebRTC works in"
 echo "$meeting" | grep -A12 'node.name = "omavoice.aec.capture"' | grep -q 'node.linger = true' \
   || fail "AEC capture must linger on the named mic"
 echo "$meeting" | grep -A12 'node.name = "omavoice.aec.capture"' | grep -q 'node.dont-move = true' \
